@@ -149,7 +149,9 @@ func (s *Store) Mutate(fn func(*Tx) error) (err error) {
 	// Publish the working copy once the transaction body and the snapshot
 	// write have run.
 	defer func() {
-		s.data = working
+		if err == nil {
+			s.data = working
+		}
 	}()
 	tx := &Tx{data: working}
 	if err = fn(tx); err != nil {
